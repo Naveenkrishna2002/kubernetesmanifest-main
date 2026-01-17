@@ -17,7 +17,7 @@ spec:
         - name: dockerhub-secret
       containers:
       - name: flask-app
-        image: naveenkrishna02/kubernetes-app:latest
+        image: naveenkrishna02/kubernetes-app:5
         ports:
         - containerPort: 5000
         resources:
