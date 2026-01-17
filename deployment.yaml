@@ -1,44 +1,29 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: flaskdemo
-  labels:
-    app: flaskdemo
+  name: flask-app
+  namespace: default
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
-      app: flaskdemo
+      app: flask-app
   template:
     metadata:
       labels:
-        app: flaskdemo
+        app: flask-app
     spec:
+      imagePullSecrets:
+        - name: dockerhub-secret
       containers:
-      - name: flaskdemo
-        image: naveenkrishna02/test:latest
+      - name: flask-app
+        image: naveenkrishna02/kubernetes-app:latest
         ports:
         - containerPort: 5000
         resources:
           requests:
             memory: "64Mi"
-            cpu: "50m"
+            cpu: "100m"
           limits:
             memory: "128Mi"
-            cpu: "100m"
-
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: lb-service
-  labels:
-    app: lb-service
-spec:
-  type: LoadBalancer
-  ports:
-  - port: 80
-    targetPort: 5000
-    protocol: TCP
-  selector:
-    app: flaskdemo
+            cpu: "500m"
